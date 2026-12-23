@@ -1,3 +1,4 @@
+import MobileNavigation from "./mobile-navigation";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -38,7 +39,7 @@ export default async function AuthenticatedHomePage(){
  }
  if(!valid) redirect("/login");
  if(!activeProfile) redirect("/onboarding");
- return <main className="shell">
+ return <MobileNavigation><main className="shell">
   <header className="topbar">
    <Link className="wordmark" href="/">unibud<span>.</span></Link>
    <span className="eyebrow">Your connected world</span>
@@ -59,5 +60,5 @@ export default async function AuthenticatedHomePage(){
    </div>
   </section>
   <footer>UNIBUD · Your account, your spaces, your boundaries.</footer>
- </main>;
+ </main></MobileNavigation>;
 }
